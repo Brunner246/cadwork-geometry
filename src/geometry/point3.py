@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Tuple
 
 from .geometry_utils import _ensure_floats
@@ -16,9 +16,9 @@ class Point3:
     - point - vector -> point
     - point - point -> vector
     """
-    x: float
-    y: float
-    z: float
+    x: float = field(metadata={"unit": "length", "description": "X coordinate"})
+    y: float = field(metadata={"unit": "length", "description": "Y coordinate"})
+    z: float = field(metadata={"unit": "length", "description": "Z coordinate"})
 
     def __init__(self, x: float, y: float, z: float) -> None:
         x, y, z = _ensure_floats((x, y, z))
@@ -56,7 +56,6 @@ class Point3:
         return self + v
 
     def to_vector(self) -> Vector3:
-        """Return the vector from world origin to this point."""
         return Vector3(self.x, self.y, self.z)
 
     def to_tuple(self) -> tuple[float, float, float]:
